@@ -10,6 +10,23 @@ Host homeassistant.internal.greyrock.io
 Host codswallop codswallop.internal.greyrock.io
   User truenas_admin
 
+# MikroTik RouterOS devices
+Host gameroom-crs309
+  HostName gameroom-crs309.internal.greyrock.io
+
+Host garage-crs309
+  HostName garage-crs309.internal.greyrock.io
+
+Host office-gw office-gw.internal.greyrock.io 10.1.99.1 office-crs309 office-crs309.internal.greyrock.io 10.255.255.10 gameroom-crs309 gameroom-crs309.internal.greyrock.io 10.1.99.20 garage-crs309 garage-crs309.internal.greyrock.io 10.1.99.30
+  User admin
+
+# NTP servers
+Host time1 time2 time3 time4
+  HostName %h.internal.greyrock.io
+
+Host time? time?.internal.greyrock.io 10.1.20.16 10.1.20.17 10.1.20.18 10.1.20.19
+  User admin
+
 host *
   ControlMaster auto
   ControlPath ~/.ssh/controlmasters/%C

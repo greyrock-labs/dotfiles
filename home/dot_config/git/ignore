@@ -10,3 +10,5 @@ mise.toml
 
 # Python
 .venv
+
+**/.claude/settings.local.json
