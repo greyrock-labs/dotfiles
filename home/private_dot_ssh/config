@@ -1,5 +1,5 @@
-Host skedaddle skedaddle.greyrock.io
-  HostName skedaddle.greyrock.io
+Host public-edge.vps.greyrock.io
+  HostName public-edge.vps.greyrock.io
   User todd
   Port 22222
   SetEnv TERM=xterm-256color
@@ -7,7 +7,7 @@ Host skedaddle skedaddle.greyrock.io
 Host homeassistant.internal.greyrock.io
   User root
 
-Host codswallop codswallop.internal.greyrock.io
+Host nas.internal.greyrock.io
   User truenas_admin
 
 # MikroTik RouterOS devices
