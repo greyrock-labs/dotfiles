@@ -3,6 +3,8 @@ theme = catppuccin-mocha.conf
 
 # Fonts
 font-family = Monaspace Krypton NF
+# Linux: Arch packages the Nerd Fonts build of Krypton as MonaspiceKr (otf-monaspace-nerd)
+font-family = MonaspiceKr Nerd Font
 font-family-bold = Monaspace Krypton NF Bold
 font-family-italic = Monaspace Krypton NF Italic
 font-family-bold-italic = Monaspace Krypton NF Bold Italic

@@ -1,0 +1,2 @@
+{{- /* Linux copy of the macOS VS Code settings: one source, with the Homebrew paths swapped. */ -}}
+{{ include "private_Library/private_Application Support/private_Code/User/settings.json" | replace "/opt/homebrew/bin/" "/usr/bin/" -}}

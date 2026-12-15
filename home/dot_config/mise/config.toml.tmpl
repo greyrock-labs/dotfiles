@@ -32,3 +32,21 @@ wrangler = "latest"
 "github:perfectra1n/fjo" = "latest"
 "github:re-verse/rcp" = "latest"
 "npm:cf" = "latest"
+{{- if lookPath "pacman" }}
+
+# Arch-based Linux: tools Homebrew provides on macOS that the pacman repos lack
+flux2 = "latest"
+helm-docs = "latest"
+helm-ls = "latest"
+hwatch = "latest"
+kubecolor = "latest"
+oxfmt = "latest"
+rtk = "latest"
+
+"github:cilium/hubble" = "latest"
+"github:devnullvoid/pvetui" = "latest"
+"github:terror/just-lsp" = "latest"
+"github:mirceanton/kubectl-switch" = "latest"
+"github:mitsuhiko/minijinja" = "latest"
+"go:code.gitea.io/tea" = "latest"
+{{- end }}

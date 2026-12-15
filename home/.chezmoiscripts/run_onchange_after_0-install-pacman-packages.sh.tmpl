@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+{{ if lookPath "pacman" -}}
+# ---------------------------------------------------------------------------------------------------------------------
+# Install pacman packages, then the few AUR packages through paru (Arch-based Linux;
+# CLI tools missing from the repos come from mise)
+# ---------------------------------------------------------------------------------------------------------------------
+set -Eeuo pipefail
+
+packages=(
+  ansible
+  arp-scan
+  atuin
+  bat
+  chezmoi
+  cilium-cli
+  curl
+  discord
+  doctl
+  doggo
+  eza
+  fish
+  fzf
+  garage
+  ghostty
+  git
+  go-yq
+  google-cloud-cli
+  goreleaser
+  gum
+  helm
+  inetutils
+  jq
+  just
+  k9s
+  krew
+  kubectl
+  kustomize
+  lazygit
+  mise
+  neovim
+  otf-monaspace-nerd
+  paru
+  picocom
+  ripgrep
+  shellcheck
+  signal-desktop
+  starship
+  stern
+  tmux
+  wget
+  yamllint
+  zoxide
+)
+
+echo "Running pacman"
+sudo pacman -S --needed --noconfirm "${packages[@]}"
+
+aur_packages=(
+  visual-studio-code-bin
+)
+
+# No --noconfirm: paru shows each PKGBUILD for review before building
+echo "Running paru"
+paru -S --needed "${aur_packages[@]}"
+{{ end -}}

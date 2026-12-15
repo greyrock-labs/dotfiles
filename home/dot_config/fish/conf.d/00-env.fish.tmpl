@@ -9,6 +9,8 @@ set -gx KUBE_EDITOR vim
 
 {{ if eq .chezmoi.os "darwin" -}}
 set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+{{ else if .is_workstation -}}
+set -gx SSH_AUTH_SOCK "$HOME/.1password/agent.sock"
 {{ end -}}
 
 fish_add_path --global --prepend $HOME/.local/bin

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+{{ if lookPath "pacman" -}}
+# ---------------------------------------------------------------------------------------------------------------------
+# Install VS Code extensions (Arch-based Linux; on macOS brew bundle installs them)
+# The list is read from the brewfile's vscode entries, so it has one source.
+# ---------------------------------------------------------------------------------------------------------------------
+set -Eeuo pipefail
+
+if ! command -v code &>/dev/null; then
+  echo "VS Code (code) is not installed; skipping extensions." >&2
+  exit 0
+fi
+
+extensions=(
+{{- range regexFindAll "(?m)^vscode \"[^\"]+\"" (include "dot_config/homebrew/brewfile.tmpl") -1 }}
+  {{ . | trimPrefix "vscode " | trimAll "\"" }}
+{{- end }}
+)
+
+echo "Installing VS Code extensions"
+for extension in "${extensions[@]}"; do
+  code --install-extension "${extension}"
+done
+{{ end -}}

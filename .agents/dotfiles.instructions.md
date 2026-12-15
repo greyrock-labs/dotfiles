@@ -49,6 +49,31 @@ parse. Report any deviation from the patch after applying it.
 | `:bjw-s/dotfiles.git` in `setup.sh` | `:greyrock-labs/dotfiles.git` |
 | upstream's 1Password vault/item UUIDs | this account's vault/item UUIDs |
 
+## Local additions (not in upstream)
+
+Arch-based Linux desktops (CachyOS) are supported without Linuxbrew. Keep these
+when porting upstream changes:
+
+- `.chezmoi.toml.tmpl`: a Linux machine with the `1password` app on `PATH` is a
+  workstation (desktop-app sign-in, like macOS); other Linux machines stay on
+  the service account.
+- `.chezmoiignore` skips `.config/1Password` only on non-workstations, and
+  `private_dot_ssh/config.d/1password_agent.tmpl` and
+  `dot_config/fish/conf.d/00-env.fish.tmpl` (`SSH_AUTH_SOCK`, which commit
+  signing needs) point Linux workstations at `~/.1password/agent.sock`.
+- The Homebrew script runs only where `brew` is on `PATH`.
+  `run_onchange_after_0-install-pacman-packages.sh.tmpl` installs packages with
+  pacman where `pacman` is on `PATH`; tools the Arch repos lack are listed in a
+  pacman-only block of `dot_config/mise/config.toml.tmpl`. The same script
+  installs `paru` and builds the few chosen AUR packages (Microsoft's VS Code,
+  `visual-studio-code-bin`); prefer pacman, then mise, before adding to it.
+- VS Code on Linux: `dot_config/Code/User/settings.json.tmpl` renders the macOS
+  settings file with Homebrew paths swapped, and
+  `run_onchange_after_3-install-vscode-extensions.sh.tmpl` installs the
+  brewfile's `vscode` entries. Edit settings and extensions in their macOS
+  sources only.
+- `setup.sh` has a pacman + 1Password-app branch ahead of the Linuxbrew one.
+
 ## Secrets
 
 Secrets never appear in a config file. They reach the config through the
