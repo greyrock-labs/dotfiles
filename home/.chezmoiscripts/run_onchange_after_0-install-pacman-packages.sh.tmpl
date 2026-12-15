@@ -56,7 +56,11 @@ echo "Running pacman"
 sudo pacman -S --needed --noconfirm "${packages[@]}"
 
 aur_packages=(
+  bambustudio-bin
+  bcompare
+  lmstudio-bin
   visual-studio-code-bin
+  winbox
 )
 
 # No --noconfirm: paru shows each PKGBUILD for review before building
