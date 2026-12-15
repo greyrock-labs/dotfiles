@@ -47,12 +47,14 @@ disabled = true
 [custom.ssh_time]
 command = 'date +%T'
 when = 'test -n "$SSH_CONNECTION"'
+shell = ["sh"]
 format = '[$output ]($style)'
 style = "bold bg:blue fg:crust"
 
 [custom.normal_time]
 command = 'date +%T'
 when = 'test -z "$SSH_CONNECTION"'
+shell = ["sh"]
 format = '[$output ]($style)'
 style = "fg:overlay2"
 
