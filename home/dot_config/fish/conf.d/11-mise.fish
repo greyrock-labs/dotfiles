@@ -8,6 +8,8 @@ if type -q mise
   end
 end
 
-if type -q fnox
+# Interactive only: fnox loads secrets on directory change, and in non-interactive
+# shells fnox resolves to the mise shim, which adds about a second to every fish -c
+if status is-interactive; and type -q fnox
   command fnox activate fish | source
 end
