@@ -2,12 +2,17 @@
 theme = catppuccin-mocha.conf
 
 # Fonts
+{{ if eq .chezmoi.os "darwin" -}}
 font-family = Monaspace Krypton NF
-# Linux: Arch packages the Nerd Fonts build of Krypton as MonaspiceKr (otf-monaspace-nerd)
-font-family = MonaspiceKr Nerd Font
 font-family-bold = Monaspace Krypton NF Bold
 font-family-italic = Monaspace Krypton NF Italic
 font-family-bold-italic = Monaspace Krypton NF Bold Italic
+{{ else -}}
+# Arch packages the Nerd Fonts build of Krypton as MonaspiceKr (otf-monaspace-nerd);
+# fontconfig substitutes a missing family instead of failing, so a fallback line cannot work.
+# Ghostty finds the bold and italic faces in the family itself.
+font-family = MonaspiceKr Nerd Font
+{{ end -}}
 font-size = 12
 font-thicken = true
 

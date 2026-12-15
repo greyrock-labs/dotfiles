@@ -73,6 +73,10 @@ when porting upstream changes:
   brewfile's `vscode` entries. Edit settings and extensions in their macOS
   sources only.
 - `setup.sh` has a pacman + 1Password-app branch ahead of the Linuxbrew one.
+- Fonts: Linux uses `MonaspiceKr Nerd Font` (pacman `otf-monaspace-nerd`) where macOS uses
+  `Monaspace Krypton NF`; `dot_config/ghostty/config.tmpl` and the Linux VS Code settings
+  template switch the name per OS. A fallback list does not work on Linux: fontconfig
+  substitutes a missing family instead of failing.
 
 ## Secrets
 
