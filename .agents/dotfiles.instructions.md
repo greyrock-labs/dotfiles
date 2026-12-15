@@ -63,7 +63,7 @@ when porting upstream changes:
   signing needs) point Linux workstations at `~/.1password/agent.sock`.
 - The Homebrew script runs only where `brew` is on `PATH`.
   `run_onchange_after_0-install-pacman-packages.sh.tmpl` installs packages with
-  pacman where `pacman` is on `PATH`; tools the Arch repos lack are listed in a
+  pacman where `pacman` is on `PATH`; tools the Arch repos lack, or ship far behind upstream, are listed in a
   pacman-only block of `dot_config/mise/config.toml.tmpl`. The same script
   installs `paru` and builds the few chosen AUR packages (Microsoft's VS Code,
   `visual-studio-code-bin`); prefer pacman, then mise, before adding to it.
