@@ -42,3 +42,8 @@ confirm-close-surface = false
 cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor,ssh-env,ssh-terminfo
+{{ if ne .chezmoi.os "darwin" }}
+# Keybindings
+# Ghostty's Linux default binds ctrl+enter to fullscreen; pass it through to Claude Code (send now)
+keybind = ctrl+enter=unbind
+{{ end -}}

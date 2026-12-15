@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+{{ if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
+set -Eeuo pipefail
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Security settings
+# ---------------------------------------------------------------------------------------------------------------------
+# Approve sudo through the 1Password SSH agent (pam_ssh_agent_auth, from the AUR package list); the password still
+# works when the agent cannot sign. The key file is root-owned so the user cannot add keys to it.
+sudo install -D -m 644 -o root -g root /dev/stdin /etc/security/authorized_keys <<'EOF'
+{{ onepasswordRead "op://scxg6mxpeiyz4coi6ivojwp2mq/newprlzbbtaqknk5a5pbilwbs4/public key" }}
+EOF
+
+# sudo needs the agent socket; check the drop-in before installing it so a bad file cannot break sudo
+sudoers_tmp=$(mktemp)
+trap 'rm -f "$sudoers_tmp"' EXIT
+echo 'Defaults env_keep += "SSH_AUTH_SOCK"' >"$sudoers_tmp"
+sudo visudo -cf "$sudoers_tmp"
+sudo install -m 440 -o root -g root "$sudoers_tmp" /etc/sudoers.d/ssh-agent-auth
+
+if ! grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo; then
+  if ! grep -q '^auth\s\+include\s\+system-auth' /etc/pam.d/sudo; then
+    echo "/etc/pam.d/sudo has no 'auth include system-auth' line to insert pam_ssh_agent_auth before" >&2
+    exit 1
+  fi
+  sudo sed -i '/^auth\s\+include\s\+system-auth/i auth\t\tsufficient\tpam_ssh_agent_auth.so file=/etc/security/authorized_keys' /etc/pam.d/sudo
+  grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo
+fi
+{{ end -}}
