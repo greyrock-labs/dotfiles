@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-{{ if lookPath "pacman" -}}
 # ---------------------------------------------------------------------------------------------------------------------
-# Install VS Code extensions (Arch-based Linux; on macOS brew bundle installs them)
-# The list is read from the brewfile's vscode entries, so it has one source.
+# Install VS Code extensions
 # ---------------------------------------------------------------------------------------------------------------------
 set -Eeuo pipefail
 
@@ -12,13 +10,36 @@ if ! command -v code &>/dev/null; then
 fi
 
 extensions=(
-{{- range regexFindAll "(?m)^vscode \"[^\"]+\"" (include "dot_config/homebrew/brewfile.tmpl") -1 }}
-  {{ . | trimPrefix "vscode " | trimAll "\"" }}
-{{- end }}
+  catppuccin.catppuccin-vsc
+  catppuccin.catppuccin-vsc-icons
+  editorconfig.editorconfig
+  fnando.linter
+  golang.go
+  FanaticPythoner.better-todo-tree
+  helm-ls.helm-ls
+  hverlin.mise-vscode
+  ionutvmi.path-autocomplete
+  jinliming2.vscode-go-template
+  luisfontes19.vscode-swissknife
+  ms-azuretools.vscode-docker
+  ms-kubernetes-tools.vscode-kubernetes-tools
+  ms-python.debugpy
+  ms-python.python
+  ms-python.vscode-pylance
+  ms-vscode-remote.remote-containers
+  ms-vscode-remote.remote-ssh
+  ms-vscode.remote-explorer
+  ndonfris.fish-lsp
+  nefrob.vscode-just-syntax
+  orta.vscode-jest
+  oxc.oxc-vscode
+  redhat.vscode-yaml
+  samuelcolvin.jinjahtml
+  savh.json5-kit
+  tamasfe.even-better-toml
 )
 
 echo "Installing VS Code extensions"
 for extension in "${extensions[@]}"; do
   code --install-extension "${extension}"
 done
-{{ end -}}

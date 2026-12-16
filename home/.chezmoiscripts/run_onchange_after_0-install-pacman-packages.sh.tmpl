@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-{{ if lookPath "pacman" -}}
 # ---------------------------------------------------------------------------------------------------------------------
-# Install pacman packages, then the few AUR packages through paru (Arch-based Linux;
-# CLI tools missing from the repos come from mise)
+# Install pacman packages, then the few AUR packages through paru (CLI tools missing from the
+# repos come from mise)
 # ---------------------------------------------------------------------------------------------------------------------
 set -Eeuo pipefail
 
@@ -75,4 +74,3 @@ aur_packages=(
 # No --noconfirm: paru shows each PKGBUILD for review before building
 echo "Running paru"
 paru -S --needed "${aur_packages[@]}"
-{{ end -}}

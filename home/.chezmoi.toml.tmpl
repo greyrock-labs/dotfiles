@@ -1,5 +1,5 @@
-{{- /* Interactive workstations run the 1Password desktop app (macOS, or Linux with the 1password app installed); everything else (servers) authenticates with a 1Password service account. */ -}}
-{{- $isWorkstation := or (eq .chezmoi.os "darwin") (ne (lookPath "1password") "") -}}
+{{- /* Interactive workstations run the 1Password desktop app (Linux with the 1password app installed); everything else (servers) authenticates with a 1Password service account. */ -}}
+{{- $isWorkstation := ne (lookPath "1password") "" -}}
 
 [data]
 is_workstation = {{ $isWorkstation }}

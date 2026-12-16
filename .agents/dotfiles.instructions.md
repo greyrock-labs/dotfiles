@@ -15,9 +15,7 @@ local substitutions listed below.
 ## Applying the dotfiles is the user's job
 
 Never run `chezmoi apply` or `chezmoi update`. The user runs those. Apply
-rewrites their live home directory, and the Homebrew script runs
-`brew bundle cleanup`, which uninstalls anything removed from the brewfile —
-so when dropping a package, say plainly that applying will uninstall it.
+rewrites their live home directory.
 
 Read-only chezmoi commands are fine: `status`, `diff`, `source-path`,
 `managed`, `execute-template`.
@@ -51,32 +49,27 @@ parse. Report any deviation from the patch after applying it.
 
 ## Local additions (not in upstream)
 
-Arch-based Linux desktops (CachyOS) are supported without Linuxbrew. Keep these
-when porting upstream changes:
+This repo targets Arch-based Linux desktops (CachyOS) only; the macOS and
+Homebrew parts of upstream are removed. Keep these when porting upstream
+changes, and drop any macOS-only or Homebrew-only hunks:
 
-- `.chezmoi.toml.tmpl`: a Linux machine with the `1password` app on `PATH` is a
-  workstation (desktop-app sign-in, like macOS); other Linux machines stay on
-  the service account.
+- `.chezmoi.toml.tmpl`: a machine with the `1password` app on `PATH` is a
+  workstation (desktop-app sign-in); other machines stay on the service account.
 - `.chezmoiignore` skips `.config/1Password` only on non-workstations, and
   `private_dot_ssh/config.d/1password_agent.tmpl` and
   `dot_config/fish/conf.d/00-env.fish.tmpl` (`SSH_AUTH_SOCK`, which commit
-  signing needs) point Linux workstations at `~/.1password/agent.sock`.
-- The Homebrew script runs only where `brew` is on `PATH`.
-  `run_onchange_after_0-install-pacman-packages.sh.tmpl` installs packages with
-  pacman where `pacman` is on `PATH`; tools the Arch repos lack, or ship far behind upstream, are listed in a
-  pacman-only block of `dot_config/mise/config.toml.tmpl`. The same script
-  installs `paru` and builds the few chosen AUR packages (Microsoft's VS Code,
+  signing needs) point workstations at `~/.1password/agent.sock`.
+- `run_onchange_after_0-install-pacman-packages.sh.tmpl` installs packages with
+  pacman. Tools the Arch repos lack, or ship far behind upstream, are listed in
+  `dot_config/mise/config.toml.tmpl`. The same script installs `paru` and
+  builds the few chosen AUR packages (Microsoft's VS Code,
   `visual-studio-code-bin`); prefer pacman, then mise, before adding to it.
-- VS Code on Linux: `dot_config/Code/User/settings.json.tmpl` renders the macOS
-  settings file with Homebrew paths swapped, and
-  `run_onchange_after_3-install-vscode-extensions.sh.tmpl` installs the
-  brewfile's `vscode` entries. Edit settings and extensions in their macOS
-  sources only.
-- `setup.sh` has a pacman + 1Password-app branch ahead of the Linuxbrew one.
-- Fonts: Linux uses `MonaspiceKr Nerd Font` (pacman `otf-monaspace-nerd`) where macOS uses
-  `Monaspace Krypton NF`; `dot_config/ghostty/config.tmpl` and the Linux VS Code settings
-  template switch the name per OS. A fallback list does not work on Linux: fontconfig
-  substitutes a missing family instead of failing.
+- VS Code: settings live in `dot_config/Code/User/settings.json`, and
+  `run_onchange_after_3-install-vscode-extensions.sh.tmpl` holds the extension
+  list.
+- Fonts: `MonaspiceKr Nerd Font` (pacman `otf-monaspace-nerd`), set in
+  `dot_config/ghostty/config` and the VS Code settings. A fallback list does not
+  work on Linux: fontconfig substitutes a missing family instead of failing.
 
 ## Secrets
 
@@ -121,7 +114,7 @@ Never print a secret's value. To check that a ref resolves, pipe it to
 ## Verifying a change
 
 - `mise latest <tool>` confirms a tool name resolves before adding it.
-- `brew info --cask <name>` confirms a cask exists.
+- `pacman -Si <name>` confirms a package exists.
 - Templates: `chezmoi execute-template` renders without applying.
 - Never assume a rename or move is safe because the surrounding text matches;
   check the actual file on disk.

@@ -55,7 +55,7 @@
   "editor.guides.bracketPairsHorizontal": "active",
   "editor.guides.highlightActiveBracketPair": true,
   "editor.stickyScroll.enabled": true,
-  "editor.fontFamily": "'Monaspace Krypton NF'",
+  "editor.fontFamily": "'MonaspiceKr Nerd Font'",
   "editor.fontLigatures": true,
   "editor.fontSize": 12,
   "editor.tabSize": 2,
@@ -82,7 +82,7 @@
   "terminal.integrated.shellIntegration.enabled": false,
   "better-todo-tree.highlights.useColourScheme": true,
   "better-todo-tree.tree.expanded": true,
-  "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+  "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
   "update.mode": "default",
   "update.showReleaseNotes": false,
   "vs-kubernetes": {

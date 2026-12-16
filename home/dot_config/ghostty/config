@@ -2,24 +2,12 @@
 theme = catppuccin-mocha.conf
 
 # Fonts
-{{ if eq .chezmoi.os "darwin" -}}
-font-family = Monaspace Krypton NF
-font-family-bold = Monaspace Krypton NF Bold
-font-family-italic = Monaspace Krypton NF Italic
-font-family-bold-italic = Monaspace Krypton NF Bold Italic
-{{ else -}}
 # Arch packages the Nerd Fonts build of Krypton as MonaspiceKr (otf-monaspace-nerd);
 # fontconfig substitutes a missing family instead of failing, so a fallback line cannot work.
 # Ghostty finds the bold and italic faces in the family itself.
 font-family = MonaspiceKr Nerd Font
-{{ end -}}
 font-size = 12
 font-thicken = true
-
-# macOS specific
-macos-auto-secure-input = true
-macos-secure-input-indication = true
-macos-option-as-alt = true
 
 window-padding-balance = false
 window-padding-x = 10
@@ -42,8 +30,7 @@ confirm-close-surface = false
 cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor,ssh-env,ssh-terminfo
-{{ if ne .chezmoi.os "darwin" }}
+
 # Keybindings
 # Ghostty's Linux default binds ctrl+enter to fullscreen; pass it through to Claude Code (send now)
 keybind = ctrl+enter=unbind
-{{ end -}}

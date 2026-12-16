@@ -32,9 +32,8 @@ wrangler = "latest"
 "github:perfectra1n/fjo" = "latest"
 "github:re-verse/rcp" = "latest"
 "npm:cf" = "latest"
-{{- if lookPath "pacman" }}
 
-# Arch-based Linux: tools Homebrew provides on macOS that the pacman repos lack or ship far behind
+# Tools the pacman repos lack or ship far behind
 flux2 = "latest"
 goreleaser = "latest"
 helm-docs = "latest"
@@ -51,4 +50,3 @@ rtk = "latest"
 "github:mirceanton/kubectl-switch" = "latest"
 "github:mitsuhiko/minijinja" = "latest"
 "go:gitea.dev/tea" = "latest"
-{{- end }}

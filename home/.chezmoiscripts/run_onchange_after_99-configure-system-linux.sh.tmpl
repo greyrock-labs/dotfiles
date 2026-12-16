@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-{{ if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
 set -Eeuo pipefail
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -76,4 +75,3 @@ EOF
 if command -v plasma-apply-colorscheme >/dev/null && [[ -f /usr/share/color-schemes/CatppuccinMochaMauve.colors ]]; then
   plasma-apply-colorscheme CatppuccinMochaMauve
 fi
-{{ end -}}
