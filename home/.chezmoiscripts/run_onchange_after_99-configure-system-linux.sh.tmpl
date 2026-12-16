@@ -26,4 +26,12 @@ if ! grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo; then
   sudo sed -i '/^auth\s\+include\s\+system-auth/i auth\t\tsufficient\tpam_ssh_agent_auth.so file=/etc/security/authorized_keys' /etc/pam.d/sudo
   grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo
 fi
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Desktop settings
+# ---------------------------------------------------------------------------------------------------------------------
+# Plasma colour scheme from the AUR package catppuccin-plasma-colorscheme-mocha; skipped on machines without Plasma
+if command -v plasma-apply-colorscheme >/dev/null && [[ -f /usr/share/color-schemes/CatppuccinMochaMauve.colors ]]; then
+  plasma-apply-colorscheme CatppuccinMochaMauve
+fi
 {{ end -}}
