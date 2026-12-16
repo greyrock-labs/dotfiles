@@ -72,7 +72,7 @@ Never print a secret's value. To check that a ref resolves, pipe it to
   unrecoverable).
 - Push and merge safe changes without asking — routine, verified changes such
   as adding or removing packages and tools, or doc edits. Ask before pushing
-  anything risky: secrets or 1Password refs, signing or SSH config, setup and
+  anything risky: secrets or 1Password refs, signing or SSH config,
   `.chezmoiscripts` changes, shell startup files, history rewrites, or
   anything you could not verify.
 - Commits are signed through the 1Password SSH agent. A signing failure usually
