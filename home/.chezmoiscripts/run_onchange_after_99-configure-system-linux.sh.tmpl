@@ -27,6 +27,25 @@ if ! grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo; then
   grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo
 fi
 
+# Accept a YubiKey touch (pam_u2f, keys registered in ~/.config/Yubico/u2f_keys) for polkit prompts such as the
+# 1Password unlock, and for the Plasma lock screen; the password still works without a key. The vendor files in
+# /usr/lib/pam.d are copied to /etc/pam.d, which takes precedence, before the line is inserted.
+for service in polkit-1:system-auth kde:system-local-login; do
+  name=${service%%:*}
+  include=${service#*:}
+  if [[ ! -f /etc/pam.d/$name ]]; then
+    sudo install -m 644 -o root -g root "/usr/lib/pam.d/$name" "/etc/pam.d/$name"
+  fi
+  if ! grep -q pam_u2f.so "/etc/pam.d/$name"; then
+    if ! grep -q "^auth\s\+include\s\+$include" "/etc/pam.d/$name"; then
+      echo "/etc/pam.d/$name has no 'auth include $include' line to insert pam_u2f before" >&2
+      exit 1
+    fi
+    sudo sed -i "/^auth\s\+include\s\+$include/i auth\t\tsufficient\tpam_u2f.so cue" "/etc/pam.d/$name"
+    grep -q pam_u2f.so "/etc/pam.d/$name"
+  fi
+done
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Desktop settings
 # ---------------------------------------------------------------------------------------------------------------------
