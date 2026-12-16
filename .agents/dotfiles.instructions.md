@@ -7,11 +7,6 @@ Read this before making changes.
 A chezmoi source repository. `.chezmoiroot` points at `home/`, so every managed
 file lives under `home/` using chezmoi's naming (`dot_`, `private_`, `.tmpl`).
 
-It is a hand-maintained derivative of the public repo `bjw-s-labs/dotfiles`. It
-is not a git fork and has no upstream remote, so upstream changes are ported by
-hand. The two trees are kept substantively identical, differing only in the
-local substitutions listed below.
-
 ## Applying the dotfiles is the user's job
 
 Never run `chezmoi apply` or `chezmoi update`. The user runs those. Apply
@@ -20,38 +15,10 @@ rewrites their live home directory.
 Read-only chezmoi commands are fine: `status`, `diff`, `source-path`,
 `managed`, `execute-template`.
 
-`chezmoi apply` performs its own update from the remote. Do not prepend a
-`git pull` step.
+## Platform
 
-## Porting an upstream change
-
-Given an upstream commit URL, port it. Do not first audit whether it is already
-applied — a 3-way apply fails loudly if it is.
-
-```bash
-curl -sL <commit-url>.patch -o /tmp/port.patch
-git apply --3way /tmp/port.patch
-```
-
-Commit using upstream's own subject line so the two histories stay comparable.
-Fix upstream's bugs rather than replicating them, and say what was changed —
-for example, upstream once added YAML keys at an indentation that would not
-parse. Report any deviation from the patch after applying it.
-
-## Local substitutions to preserve
-
-| upstream | here |
-|---|---|
-| `bjw-s.dev` domains | `greyrock.io` |
-| `Bernd Schorgers` / `bjw-s` | `Todd Punderson` / `tpunderson` |
-| `:bjw-s/dotfiles.git` in `setup.sh` | `:greyrock-labs/dotfiles.git` |
-| upstream's 1Password vault/item UUIDs | this account's vault/item UUIDs |
-
-## Local additions (not in upstream)
-
-This repo targets Arch-based Linux desktops (CachyOS) only; the macOS and
-Homebrew parts of upstream are removed. Keep these when porting upstream
-changes, and drop any macOS-only or Homebrew-only hunks:
+This repo targets Arch-based Linux desktops (CachyOS) only. Do not add macOS or
+Homebrew support.
 
 - `.chezmoi.toml.tmpl`: a machine with the `1password` app on `PATH` is a
   workstation (desktop-app sign-in); other machines stay on the service account.
@@ -80,7 +47,7 @@ environment, which is what lets most config files stay non-`.tmpl`:
 - the config references it as `{env:VAR_NAME}`
 
 Only files that must resolve a secret at render time carry a `.tmpl` suffix and
-call `onepasswordRead`. Those refs are UUID-form, matching upstream, with no
+call `onepasswordRead`. Those refs are UUID-form, with no
 account argument (only one 1Password account is signed in):
 
 ```
@@ -88,7 +55,7 @@ account argument (only one 1Password account is signed in):
 ```
 
 The one named-form ref is mise's `credential_command`
-(`op://Developer/GitHub - Mise/password`), which matches upstream as-is.
+(`op://Developer/GitHub - Mise/password`).
 
 The `Developer` vault (`scxg6mxpeiyz4coi6ivojwp2mq`) holds the SSH signing key
 and the GitHub token that mise uses for its API rate limit. Moving an item
@@ -99,10 +66,13 @@ Never print a secret's value. To check that a ref resolves, pipe it to
 
 ## Git conventions
 
-- Commit directly to `main`. No branches, no pull requests.
-- Push safe commits without asking — routine, verified changes such as adding
-  or removing packages and tools, or doc edits. Ask before pushing anything
-  risky: secrets or 1Password refs, signing or SSH config, setup and
+- Use the normal workflow: branch, commit, push, open a pull request, merge.
+  Merge it yourself once the change is verified and the merge is not
+  destructive (no force-push, no history rewrite, no deleting anything
+  unrecoverable).
+- Push and merge safe changes without asking — routine, verified changes such
+  as adding or removing packages and tools, or doc edits. Ask before pushing
+  anything risky: secrets or 1Password refs, signing or SSH config, setup and
   `.chezmoiscripts` changes, shell startup files, history rewrites, or
   anything you could not verify.
 - Commits are signed through the 1Password SSH agent. A signing failure usually
