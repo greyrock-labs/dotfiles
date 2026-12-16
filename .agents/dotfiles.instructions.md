@@ -69,7 +69,7 @@ Never print a secret's value. To check that a ref resolves, pipe it to
 - Use the normal workflow: branch, commit, push, open a pull request, merge.
   Merge it yourself once the change is verified and the merge is not
   destructive (no force-push, no history rewrite, no deleting anything
-  unrecoverable).
+  unrecoverable). Delete the branch on merge, locally and on the remote.
 - Push and merge safe changes without asking — routine, verified changes such
   as adding or removing packages and tools, or doc edits. Ask before pushing
   anything risky: secrets or 1Password refs, signing or SSH config,
