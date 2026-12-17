@@ -67,14 +67,10 @@ Never print a secret's value. To check that a ref resolves, pipe it to
 ## Git conventions
 
 - Use the normal workflow: branch, commit, push, open a pull request, merge.
-  Merge it yourself once the change is verified and the merge is not
-  destructive (no force-push, no history rewrite, no deleting anything
-  unrecoverable). Delete the branch on merge, locally and on the remote.
-- Push and merge safe changes without asking — routine, verified changes such
-  as adding or removing packages and tools, or doc edits. Ask before pushing
-  anything risky: secrets or 1Password refs, signing or SSH config,
-  `.chezmoiscripts` changes, shell startup files, history rewrites, or
-  anything you could not verify.
+  Merge it yourself without asking: every change here can be rolled back. Do
+  not force-push or rewrite history. Delete the branch on merge, locally and on
+  the remote.
+- Never run `chezmoi apply` or `chezmoi update`; applying stays the user's job.
 - Commits are signed through the 1Password SSH agent. A signing failure usually
   means the agent config (`~/.config/1Password/ssh/agent.toml`) names the wrong
   vault, or the 1Password app is not running — it is not a missed prompt.
