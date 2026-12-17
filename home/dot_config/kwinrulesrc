@@ -1,0 +1,11 @@
+[1a7c2f4e-5b0d-4c1e-9a53-0f6d2b8e7c31]
+Description=Firefox: allow focus when launched from a terminal
+fsplevel=0
+fsplevelrule=2
+wmclass=firefox
+wmclasscomplete=false
+wmclassmatch=2
+
+[General]
+count=1
+rules=1a7c2f4e-5b0d-4c1e-9a53-0f6d2b8e7c31
