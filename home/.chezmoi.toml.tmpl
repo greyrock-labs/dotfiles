@@ -1,4 +1,4 @@
-{{- /* Interactive workstations run the 1Password desktop app (Linux with the 1password app installed); everything else (servers) authenticates with a 1Password service account. */ -}}
+{{- /* Interactive workstations run the 1Password desktop app (Linux with the 1password app installed), whose SSH agent signs commits. Secrets come from OpenBao (bao.greyrock.io) with the owner's login. */ -}}
 {{- $isWorkstation := ne (lookPath "1password") "" -}}
 
 [data]
@@ -7,8 +7,8 @@ is_workstation = {{ $isWorkstation }}
 [data.personal]
 full_name = "Todd Punderson"
 git_email = "tpunderson@greyrock.io"
+# SSH signing and sudo key (not a secret; also home-ops ansible/todd.pub)
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILt+39KiHG0k5C4u/r+SZp14QZjzJGYwMxh+swzjZUEW"
 
-{{ if not $isWorkstation -}}
-[onepassword]
-mode = "service"
-{{ end -}}
+[secret]
+command = "bao"

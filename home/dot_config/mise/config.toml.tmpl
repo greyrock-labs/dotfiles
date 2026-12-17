@@ -7,13 +7,10 @@ always_keep_install = false  # deleted on failure by default
 idiomatic_version_file_enable_tools = ["node"]
 
 [settings.github]
-credential_command = "op read 'op://Developer/GitHub - Mise/password'"
+credential_command = "bao kv get -address=https://bao.greyrock.io -field=password kv/workstation/github-mise"
 
 [env]
 _.file = [
-{{- if not .is_workstation }}
-  { path="~/.config/mise/op.env.toml", redact=true},
-{{- end }}
   { path="~/.config/mise/secrets.env.toml", redact=true},
 ]
 
@@ -23,6 +20,8 @@ fnox = "latest"
 go = "latest"
 gh = "latest"
 node = "latest"
+# bao: chezmoi's secret command; home-ops pins openbao in mise, whose shim shadows a pacman one
+openbao = "latest"
 pi = "latest"
 rust = "latest"
 uv = "latest"

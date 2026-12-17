@@ -21,7 +21,8 @@ This repo targets Arch-based Linux desktops (CachyOS) only. Do not add macOS or
 Homebrew support.
 
 - `.chezmoi.toml.tmpl`: a machine with the `1password` app on `PATH` is a
-  workstation (desktop-app sign-in); other machines stay on the service account.
+  workstation (desktop-app sign-in, whose SSH agent signs commits). Secrets come
+  from OpenBao on every machine (`[secret] command = "bao"`).
 - `.chezmoiignore` skips `.config/1Password` only on non-workstations, and
   `private_dot_ssh/config.d/1password_agent.tmpl` and
   `dot_config/fish/conf.d/00-env.fish.tmpl` (`SSH_AUTH_SOCK`, which commit
@@ -47,22 +48,33 @@ environment, which is what lets most config files stay non-`.tmpl`:
 - the config references it as `{env:VAR_NAME}`
 
 Only files that must resolve a secret at render time carry a `.tmpl` suffix and
-call `onepasswordRead`. Those refs are UUID-form, with no
-account argument (only one 1Password account is signed in):
+read it from the NAS OpenBao (`https://bao.greyrock.io`) through chezmoi's
+generic secret command, `bao`, with the token in `~/.vault-token`:
 
 ```
-{{ onepasswordRead "op://<vault-uuid>/<item-uuid>/<field>" }}
+{{ (secretJSON "kv" "get" "-address=https://bao.greyrock.io" "-format=json" "kv/<path>").data.data.<key> }}
 ```
 
-The one named-form ref is mise's `credential_command`
-(`op://Developer/GitHub - Mise/password`).
+Paths (home-ops `scripts/openbao/mapping.yaml`):
 
-The `Developer` vault (`scxg6mxpeiyz4coi6ivojwp2mq`) holds the SSH signing key
-and the GitHub token that mise uses for its API rate limit. Moving an item
-between vaults changes its item id, so re-read ids after any move.
+- `kv/workstation/github-mise` (`password`): the GitHub token mise uses for
+  its API rate limit, in `secrets.env.toml.tmpl` and mise's
+  `credential_command`.
+- `kv/admin/sops-age-keys` (`age_keys.txt`): the sops age keys. Agents'
+  OpenBao policy cannot read `kv/admin/`, so only the user's login renders
+  them: `chezmoi apply` needs his login
+  (`env BAO_ADDR=https://bao.greyrock.io:443 bao login -no-print -method=oidc role=owner-cli callbackmode=direct`).
 
-Never print a secret's value. To check that a ref resolves, pipe it to
-`wc -c` and report the byte count.
+The SSH signing and sudo public key is not a secret: it is
+`.personal.ssh_public_key` in `.chezmoi.toml.tmpl` (the same key as home-ops
+`ansible/todd.pub`). A change to `.chezmoi.toml.tmpl` takes effect after
+`chezmoi init`, which the user runs.
+
+`openbao` is a global mise tool: home-ops pins it in mise, and that shim
+shadows a pacman `bao` outside the repository.
+
+Never print a secret's value. To check that a path resolves, pipe
+`bao kv get -field=<key>` to `wc -c` and report the byte count.
 
 ## Git conventions
 

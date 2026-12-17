@@ -7,7 +7,7 @@ set -Eeuo pipefail
 # Approve sudo through the 1Password SSH agent (pam_ssh_agent_auth, from the AUR package list); the password still
 # works when the agent cannot sign. The key file is root-owned so the user cannot add keys to it.
 sudo install -D -m 644 -o root -g root /dev/stdin /etc/security/authorized_keys <<'EOF'
-{{ onepasswordRead "op://scxg6mxpeiyz4coi6ivojwp2mq/newprlzbbtaqknk5a5pbilwbs4/public key" }}
+{{ .personal.ssh_public_key }}
 EOF
 
 # sudo needs the agent socket; check the drop-in before installing it so a bad file cannot break sudo
