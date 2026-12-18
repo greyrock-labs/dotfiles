@@ -62,8 +62,10 @@ Paths (home-ops `scripts/openbao/mapping.yaml`):
   `credential_command`.
 - `kv/admin/sops-age-keys` (`age_keys.txt`): the sops age keys. Agents'
   OpenBao policy cannot read `kv/admin/`, so only the user's login renders
-  them: `chezmoi apply` needs his login
-  (`env BAO_ADDR=https://bao.greyrock.io:443 bao login -no-print -method=oidc role=owner-cli callbackmode=direct`).
+  them: `chezmoi apply` needs his login. `run_before_0-openbao-login.sh` checks
+  the token in `~/.vault-token` before every apply and runs the OIDC login
+  (`bao login -method=oidc role=owner-cli callbackmode=direct`, browser) when it
+  is missing or expired.
 
 The SSH signing and sudo public key is not a secret: it is
 `.personal.ssh_public_key` in `.chezmoi.toml.tmpl` (the same key as home-ops
