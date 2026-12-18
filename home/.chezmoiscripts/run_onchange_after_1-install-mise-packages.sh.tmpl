@@ -4,4 +4,6 @@
 # mise/config.toml.tmpl hash: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
 # ---------------------------------------------------------------------------------------------------------------------
 
+set -Eeuo pipefail
+
 mise install -y

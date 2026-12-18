@@ -1,0 +1,2 @@
+# Ghostty reads config.ghostty first and the legacy "config" after it, so a leftover "config" would override this file
+.config/ghostty/config

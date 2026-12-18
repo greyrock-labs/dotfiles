@@ -4,4 +4,9 @@
 # krewfile_plugins hash: {{ include "dot_config/krewfile/krewfile" | sha256sum }}
 # ---------------------------------------------------------------------------------------------------------------------
 
+set -Eeuo pipefail
+
+# chezmoi runs scripts without the login shell's PATH: krewfile is a mise tool (shim), krew keeps plugins in ~/.krew/bin
+export PATH="$HOME/.local/share/mise/shims:$HOME/.krew/bin:$PATH"
+
 krewfile -command "kubectl krew" -file {{ .chezmoi.homeDir }}/.config/krewfile/krewfile -upgrade

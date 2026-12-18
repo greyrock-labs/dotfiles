@@ -36,8 +36,27 @@ Homebrew support.
   `run_onchange_after_3-install-vscode-extensions.sh.tmpl` holds the extension
   list.
 - Fonts: `MonaspiceKr Nerd Font` (pacman `otf-monaspace-nerd`), set in
-  `dot_config/ghostty/config` and the VS Code settings. A fallback list does not
+  `dot_config/ghostty/config.ghostty` and the VS Code settings. Ghostty reads
+  `config.ghostty` first and the legacy `config` after it, so `.chezmoiremove` deletes the old name. A fallback list does not
   work on Linux: fontconfig substitutes a missing family instead of failing.
+
+## Fresh install
+
+`setup.sh` takes a new CachyOS machine to an applied state. Its prerequisites are
+listed at the top of the script and printed when it starts; it checks what it can
+before changing anything. Order matters: 1Password is installed (AUR, through paru)
+before `chezmoi init`, because `.chezmoi.toml.tmpl` decides `is_workstation` from
+`lookPath "1password"` at init time. The clone uses the GitHub mirror over HTTPS (no
+key needed yet); the script then sets origin's push URL to Forgejo, since
+`pushInsteadOf` in `git/config.tmpl` would otherwise send pushes to GitHub. Files that
+`chezmoi status` reports as differing or to be removed are copied to
+`~/.dotfiles-backup/<timestamp>/` before `chezmoi apply`.
+
+Run scripts must not rely on the apply shell's PATH: `run_onchange_after_2-install-krewfile-packages`
+adds the mise shims and `~/.krew/bin` itself.
+
+`dot_config/fish/config.fish` sources CachyOS's `cachyos-config.fish` when present. It
+runs after `conf.d`, so its `ls`/`ll`/`la`/`lt` aliases replace those from `conf.d/eza.fish.tmpl`.
 
 ## Secrets
 
