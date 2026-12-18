@@ -1,0 +1,5 @@
+  [".local/share/plasma/plasmoids/com.github.k-donn.plasmoid-wunderground"]
+      type = "archive"
+      url = "https://github.com/k-donn/plasmoid-wunderground/releases/download/v3.8.6/plasmoid-wunderground-v3.8.6-plasma6_0.plasmoid"
+      format = "zip"
+      exact = true
