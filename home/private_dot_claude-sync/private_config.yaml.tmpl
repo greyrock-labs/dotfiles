@@ -10,7 +10,7 @@ storage:
   secret_access_key: {{ $s3.secret_access_key }}
 encryption_key_path: ~/.claude-sync/age-key.txt
 # An allowlist instead of the default "full" scope: no plugins/ (absolute paths, caches), no history.jsonl (two
-# machines overwrite each other), no settings.local.json (per machine). Hooks come from this repo.
+# machines overwrite each other), no settings.local.json (per machine). The identity hook script and its setup script come from this repo (hooks/ is not synced); the hook entries in settings.json travel with the sync.
 # skills/synced holds the skill bundles the Claude account downloads to every machine itself
 exclude:
   - "skills/synced/**"

@@ -77,6 +77,24 @@ parts of `~/.claude` between the owner's machines through the NAS S3 bucket `cla
 Never add `plugins` (absolute paths, caches), `history.jsonl` (two machines overwrite each other) or
 `settings.local.json`. `.credentials.json` and `~/.claude.json` are never synced.
 
+## Claude Code identity (tank)
+
+Claude Code commits and pushes as its own Forgejo account `tank`, never as the owner. Two files enforce and
+provide that:
+
+- `~/.claude/hooks/ssh-identity-guard.sh` (`home/dot_claude/hooks/`): a PreToolUse hook that denies plain `git`
+  commit/push/pull/fetch/clone and any `ssh`/`scp` that is not `tgit` or Claude's own key. Its entry lives in
+  `~/.claude/settings.json`, which `claude-sync` carries to every machine (see above); the script itself does not
+  travel, so this repo installs it.
+- `~/.local/bin/claude-tank-setup` (`home/dot_local/bin/`): rebuilds `$XDG_RUNTIME_DIR/bao-claude-code/` (tmpfs, empty
+  after every reboot): the AppRole token, `tank_key`, `tank_signing`, `allowed_signers`, the `tgit` wrapper, and the
+  `fjo` login for tank when none is stored. A Claude Code `SessionStart` hook in `settings.json` runs it.
+
+A new machine needs, before the first session: its own AppRole `role_id` and `secret_id` in the keyring (service
+`openbao`, accounts `claude-code-role-id` and `claude-code-secret-id`), and `kv/workstation/forgejo-tank-<hostname>`
+(`ssh_private_key`, `signing_private_key`, `token`; own keys registered on the tank account). The first machine keeps
+`kv/workstation/forgejo-tank`; no machine reads another's path.
+
 ## Secrets
 
 Secrets never appear in a config file. They reach the config through the
