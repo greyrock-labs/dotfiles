@@ -75,3 +75,65 @@ EOF
 if command -v plasma-apply-colorscheme >/dev/null && [[ -f /usr/share/color-schemes/CatppuccinMochaMauve.colors ]]; then
   plasma-apply-colorscheme CatppuccinMochaMauve
 fi
+
+# Wunderground weather widget (upstream plasmoid unpacked by .chezmoiexternal.toml). Its settings live in the Plasma
+# panel layout file, which holds every panel and is not managed here, so the running plasmashell is asked instead: find
+# the widget in a panel, add it to the first panel when missing, and set the station and units. Only values that differ
+# are written, so a second run changes nothing. Skipped without Plasma, without a running plasmashell (apply from a
+# Plasma session, then touch this script) or before the plasmoid is unpacked.
+wunderground_id=com.github.k-donn.plasmoid-wunderground
+if command -v qdbus6 >/dev/null && pgrep -x plasmashell >/dev/null &&
+  [[ -f $HOME/.local/share/plasma/plasmoids/$wunderground_id/metadata.json ]]; then
+  wunderground_js=$(
+    cat <<'EOF_JS'
+var pluginId = "com.github.k-donn.plasmoid-wunderground";
+var wanted = {
+  Station: {
+    stationID: "KMAORANG22",
+    stationName: "Orange",
+    latitude: 42.607,
+    longitude: -72.277,
+    savedStations: '[{"stationID":"KMAORANG22","address":"Orange","latitude":42.607,"longitude":-72.277,"selected":true}]'
+  },
+  Units: {
+    unitsChoice: "Imperial"
+  }
+};
+var log = [];
+var widget = null;
+var allPanels = panels();
+for (var i = 0; i < allPanels.length && !widget; i++) {
+  var ids = allPanels[i].widgetIds;
+  for (var j = 0; j < ids.length; j++) {
+    var candidate = allPanels[i].widgetById(ids[j]);
+    if (candidate.type == pluginId) {
+      widget = candidate;
+      break;
+    }
+  }
+}
+if (!widget) {
+  if (allPanels.length == 0) {
+    print("no panel to add the widget to");
+  } else {
+    widget = allPanels[0].addWidget(pluginId);
+    log.push("added widget");
+  }
+}
+if (widget) {
+  for (var group in wanted) {
+    widget.currentConfigGroup = [group];
+    for (var key in wanted[group]) {
+      if (String(widget.readConfig(key, "")) != String(wanted[group][key])) {
+        widget.writeConfig(key, wanted[group][key]);
+        log.push("set " + group + "/" + key);
+      }
+    }
+  }
+  print(log.length ? log.join(", ") : "already configured");
+}
+EOF_JS
+  )
+  qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$wunderground_js" ||
+    echo "could not configure the Wunderground widget through plasmashell" >&2
+fi
