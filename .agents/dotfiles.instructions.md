@@ -82,7 +82,7 @@ Never add `plugins` (absolute paths, caches), `history.jsonl` (two machines over
 Claude Code commits and pushes as its own Forgejo account `tank`, never as the owner. Two files enforce and
 provide that:
 
-- `~/.claude/hooks/ssh-identity-guard.sh` (`home/dot_claude/hooks/`): a PreToolUse hook that denies plain `git`
+- `~/.claude/hooks/ssh-identity-guard.sh` (`home/private_dot_claude/hooks/`, private so `~/.claude` stays mode 700): a PreToolUse hook that denies plain `git`
   commit/push/pull/fetch/clone and any `ssh`/`scp` that is not `tgit` or Claude's own key. Its entry lives in
   `~/.claude/settings.json`, which `claude-sync` carries to every machine (see above); the script itself does not
   travel, so this repo installs it.
