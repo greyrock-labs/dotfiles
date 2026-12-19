@@ -11,6 +11,9 @@ storage:
 encryption_key_path: ~/.claude-sync/age-key.txt
 # An allowlist instead of the default "full" scope: no plugins/ (absolute paths, caches), no history.jsonl (two
 # machines overwrite each other), no settings.local.json (per machine). Hooks come from this repo.
+# skills/synced holds the skill bundles the Claude account downloads to every machine itself
+exclude:
+  - "skills/synced/**"
 sync_paths:
   - CLAUDE.md
   - settings.json
