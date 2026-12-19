@@ -1,0 +1,24 @@
+{{- /* claude-sync (~/.claude sync through the NAS S3 service). S3 credentials are per machine: OpenBao kv/workstation/claude-sync-<hostname>. */ -}}
+{{- $s3 := (secretJSON "kv" "get" "-address=https://bao.greyrock.io" "-format=json" (printf "kv/workstation/claude-sync-%s" .chezmoi.hostname)).data.data -}}
+storage:
+  provider: s3
+  bucket: claude-sync
+  endpoint: https://s3.greyrock.io
+  region: us-east-1
+  use_path_style: true
+  access_key_id: {{ $s3.access_key_id }}
+  secret_access_key: {{ $s3.secret_access_key }}
+encryption_key_path: ~/.claude-sync/age-key.txt
+# An allowlist instead of the default "full" scope: no plugins/ (absolute paths, caches), no history.jsonl (two
+# machines overwrite each other), no settings.local.json (per machine). Hooks come from this repo.
+sync_paths:
+  - CLAUDE.md
+  - settings.json
+  - agents
+  - commands
+  - skills
+  - rules
+  - workflows
+  - projects
+  - plans
+  - tasks

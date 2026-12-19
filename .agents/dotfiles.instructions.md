@@ -68,6 +68,15 @@ adds the mise shims and `~/.krew/bin` itself.
 `dot_config/fish/config.fish` sources CachyOS's `cachyos-config.fish` when present. It
 runs after `conf.d`, so its `ls`/`ll`/`la`/`lt` aliases replace those from `conf.d/eza.fish.tmpl`.
 
+## Claude Code sync
+
+`claude-sync` (mise tool `github:tawanorg/claude-sync`; the npm package lags far behind the GitHub releases) syncs
+parts of `~/.claude` between the owner's machines through the NAS S3 bucket `claude-sync`, age-encrypted.
+`~/.claude-sync/config.yaml` is rendered from `home/private_dot_claude-sync/`. `sync_paths` there is an allowlist:
+`CLAUDE.md`, `settings.json`, `agents`, `commands`, `skills`, `rules`, `workflows`, `projects`, `plans`, `tasks`.
+Never add `plugins` (absolute paths, caches), `history.jsonl` (two machines overwrite each other) or
+`settings.local.json`. `.credentials.json` and `~/.claude.json` are never synced.
+
 ## Secrets
 
 Secrets never appear in a config file. They reach the config through the
@@ -89,6 +98,11 @@ Paths (home-ops `scripts/openbao/mapping.yaml`):
 - `kv/workstation/github-mise` (`password`): the GitHub token mise uses for
   its API rate limit, in `secrets.env.toml.tmpl` and mise's
   `credential_command`.
+- `kv/workstation/claude-sync-age` (`age_key`): the age identity that encrypts the `~/.claude` sync, one key shared
+  by all the owner's machines (his explicit decision). Rendered to `~/.claude-sync/age-key.txt`.
+- `kv/workstation/claude-sync-<hostname>` (`access_key_id`, `secret_access_key`): the NAS S3 key of one machine, for
+  the `claude-sync` bucket on `https://s3.greyrock.io`. Every machine gets its own key, minted by the owner. A new
+  machine needs both paths filled before its first `chezmoi apply`, or rendering `~/.claude-sync/` fails.
 - `kv/admin/sops-age-keys` (`age_keys.txt`): the sops age keys. Agents'
   OpenBao policy cannot read `kv/admin/`, so only the user's login renders
   them: `chezmoi apply` needs his login. `run_before_0-openbao-login.sh` checks
