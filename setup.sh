@@ -10,7 +10,6 @@
 #   - the 1Password SSH agent enabled (Settings > Developer > "Use the SSH agent"), with the vault that holds the
 #     ed25519 key listed in ~/.config/1Password/ssh/agent.toml; only SSH git access and commit signing need it, the
 #     HTTPS clone does not
-#   - a YubiKey, if pam_u2f is to be registered (keys live in ~/.config/Yubico/u2f_keys)
 #   - the ability to review AUR PKGBUILDs when paru prompts (they are never auto-approved)
 #
 # The script checks what it can (pacman, sudo, display and browser, network) and stops with a message before it changes
@@ -31,7 +30,6 @@ PREREQUISITES='Before you run this, have the following lined up:
   - the 1Password app, unlocked and signed in to all accounts (installed here through paru if missing)
   - the 1Password SSH agent enabled (Settings > Developer > "Use the SSH agent"), with the vault that holds the
     ed25519 key listed in ~/.config/1Password/ssh/agent.toml (SSH git access and commit signing only)
-  - a YubiKey, if pam_u2f is to be registered (keys live in ~/.config/Yubico/u2f_keys)
   - the ability to review AUR PKGBUILDs when paru prompts'
 
 die() {
