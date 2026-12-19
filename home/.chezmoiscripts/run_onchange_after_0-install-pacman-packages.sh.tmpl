@@ -1,85 +1,28 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------------------------------------------------
 # Install pacman packages, then the few AUR packages through paru (CLI tools missing from the
-# repos come from mise)
+# repos come from mise). The lists are in .chezmoidata/packages.yaml; a changed list changes this script, which reruns it.
 # ---------------------------------------------------------------------------------------------------------------------
 set -Eeuo pipefail
 
 packages=(
-  ansible
-  arp-scan
-  atuin
-  bat
-  chezmoi
-  cilium-cli
-  claude-code
-  claude-desktop
-  crun
-  curl
-  discord
-  docker-compose
-  doctl
-  doggo
-  eza
-  ffmpeg
-  fish
-  fluxer
-  fprintd
-  fzf
-  garage
-  geoclue
-  ghostty
-  git
-  go-yq
-  google-cloud-cli
-  gst-plugins-base
-  gst-plugins-good
-  gum
-  helm
-  inetutils
-  jq
-  just
-  krew
-  kubectl
-  kustomize
-  lazygit
-  libde265
-  libfprint
-  libheif
-  mise
-  neovim
-  nextcloud-client
-  otf-monaspace-nerd
-  paru
-  picocom
-  podman
-  podman-docker
-  ripgrep
-  sbctl
-  shellcheck
-  signal-desktop
-  starship
-  stern
-  tmux
-  usbutils
-  wget
-  wl-clipboard
-  yamllint
-  zoxide
+{{- range .packages.pacman.common }}
+  {{ . }}
+{{- end }}
+{{- if .has_fingerprint }}
+{{- range .packages.pacman.fingerprint }}
+  {{ . }}
+{{- end }}
+{{- end }}
 )
 
 echo "Running pacman"
 sudo pacman -S --needed --noconfirm "${packages[@]}"
 
 aur_packages=(
-  bambustudio-bin
-  bcompare
-  catppuccin-plasma-colorscheme-mocha
-  google-chrome
-  lmstudio-bin
-  pam_ssh_agent_auth
-  visual-studio-code-bin
-  winbox
+{{- range .packages.aur.common }}
+  {{ . }}
+{{- end }}
 )
 
 # No --noconfirm: paru shows each PKGBUILD for review before building

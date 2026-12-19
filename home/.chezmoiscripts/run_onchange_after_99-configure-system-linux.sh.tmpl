@@ -26,6 +26,7 @@ if ! grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo; then
   grep -q pam_ssh_agent_auth.so /etc/pam.d/sudo
 fi
 
+{{ if .has_fingerprint -}}
 # Accept a fingerprint (pam_fprintd, from the fprintd package; the reader is a Digital Persona U.are.u 4500 and prints
 # are enrolled per user with fprintd-enroll, not tracked here) first for sudo; the SSH agent and the password follow.
 # Placed before the first auth line, so it stays first however the lines above were inserted. The KDE lock screen
@@ -45,6 +46,7 @@ account    include      system-auth
 password   include      system-auth
 session    include      system-auth
 EOF
+{{- end }}
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Time sync

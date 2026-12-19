@@ -27,6 +27,15 @@ Homebrew support.
   `private_dot_ssh/config.d/1password_agent.tmpl` and
   `dot_config/fish/conf.d/00-env.fish.tmpl` (`SSH_AUTH_SOCK`, which commit
   signing needs) point workstations at `~/.1password/agent.sock`.
+- Host traits: what differs between machines is a boolean in `.chezmoi.toml.tmpl`
+  (`is_gaming`: FFXIV window rules in `kwinrulesrc.tmpl`; `has_fingerprint`: the
+  fprintd packages and PAM changes), set from lists of hostnames there. Templates
+  and scripts test the trait, never the hostname. Rerun `chezmoi init` after
+  changing the lists. Add a trait only for a real difference between machines.
+- Package and extension lists live in `.chezmoidata/packages.yaml` (`common`,
+  plus a group per trait) and are rendered into the scripts, so a changed list
+  reruns the script. Tools with their own file (mise, fisher, krewfile) keep it
+  under `dot_config`, and the script hashes it.
 - `run_onchange_after_0-install-pacman-packages.sh.tmpl` installs packages with
   pacman. Tools the Arch repos lack, or ship far behind upstream, are listed in
   `dot_config/mise/config.toml.tmpl`. The same script installs `paru` and

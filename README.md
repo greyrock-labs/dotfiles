@@ -5,8 +5,8 @@ chezmoi source for CachyOS (Arch, KDE Plasma). `setup.sh` prepares a fresh machi
 
 ## Fingerprint reader
 
-Digital Persona U.are.u 4500 (USB `05ba:000a`), supported by libfprint's `uru4000` driver. Packages (pacman):
-`fprintd`, `libfprint`, `usbutils` (for `lsusb`).
+Digital Persona U.are.u 4500 (USB `05ba:000a`), supported by libfprint's `uru4000` driver. Only machines with the `has_fingerprint` trait (`home/.chezmoi.toml.tmpl`) get
+this. Packages (pacman): `fprintd`, `libfprint` (the `fingerprint` group in `home/.chezmoidata/packages.yaml`), `usbutils` (for `lsusb`).
 
 `home/.chezmoiscripts/run_onchange_after_99-configure-system-linux.sh.tmpl` writes, root-owned with mode 0644
 (PAM files are never symlinked into the home directory):

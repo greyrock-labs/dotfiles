@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------------------------------------------------
-# Install VS Code extensions
+# Install VS Code extensions (the list is in .chezmoidata/packages.yaml)
 # ---------------------------------------------------------------------------------------------------------------------
 set -Eeuo pipefail
 
@@ -10,33 +10,9 @@ if ! command -v code &>/dev/null; then
 fi
 
 extensions=(
-  catppuccin.catppuccin-vsc
-  catppuccin.catppuccin-vsc-icons
-  editorconfig.editorconfig
-  fnando.linter
-  golang.go
-  FanaticPythoner.better-todo-tree
-  helm-ls.helm-ls
-  hverlin.mise-vscode
-  ionutvmi.path-autocomplete
-  jinliming2.vscode-go-template
-  luisfontes19.vscode-swissknife
-  ms-azuretools.vscode-docker
-  ms-kubernetes-tools.vscode-kubernetes-tools
-  ms-python.debugpy
-  ms-python.python
-  ms-python.vscode-pylance
-  ms-vscode-remote.remote-containers
-  ms-vscode-remote.remote-ssh
-  ms-vscode.remote-explorer
-  ndonfris.fish-lsp
-  nefrob.vscode-just-syntax
-  orta.vscode-jest
-  oxc.oxc-vscode
-  redhat.vscode-yaml
-  samuelcolvin.jinjahtml
-  savh.json5-kit
-  tamasfe.even-better-toml
+{{- range .packages.vscode.common }}
+  {{ . }}
+{{- end }}
 )
 
 echo "Installing VS Code extensions"

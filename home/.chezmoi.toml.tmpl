@@ -1,8 +1,17 @@
 {{- /* Interactive workstations run the 1Password desktop app (Linux with the 1password app installed), whose SSH agent signs commits. Secrets come from OpenBao (bao.greyrock.io) with the owner's login. */ -}}
 {{- $isWorkstation := ne (lookPath "1password") "" -}}
 
+{{- /* Host traits: what differs between machines. Templates and scripts test the trait, never the hostname; a new or renamed machine is added to the lists here. Run chezmoi init after changing them. */ -}}
+{{- $hostname := .chezmoi.hostname -}}
+{{- $gamingHosts := list "todds-desktop" -}}
+{{- $fingerprintHosts := list "todds-desktop" -}}
+
 [data]
 is_workstation = {{ $isWorkstation }}
+# FFXIV window rules (dot_config/kwinrulesrc.tmpl)
+is_gaming = {{ has $hostname $gamingHosts }}
+# Digital Persona U.are.u 4500: fprintd packages and the sudo/polkit PAM changes
+has_fingerprint = {{ has $hostname $fingerprintHosts }}
 
 [data.personal]
 full_name = "Todd Punderson"

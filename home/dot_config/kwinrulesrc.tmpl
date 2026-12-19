@@ -1,3 +1,4 @@
+{{ if .is_gaming -}}
 [45a3f37b-58fa-4532-9b57-e970949a6d1d]
 Description=FFXIV Benchmark (Proton)
 fullscreen=true
@@ -12,6 +13,8 @@ fullscreenrule=2
 wmclass=ffxiv_dx11.exe
 wmclassmatch=1
 
+{{ end -}}
+
 [1a7c2f4e-5b0d-4c1e-9a53-0f6d2b8e7c31]
 Description=Firefox: allow focus when launched from a terminal
 fsplevel=0
@@ -21,4 +24,4 @@ wmclasscomplete=false
 wmclassmatch=2
 
 [General]
-Order=e62ebbe0-d180-4ae3-92f0-2cacef0f4bbf,45a3f37b-58fa-4532-9b57-e970949a6d1d,1a7c2f4e-5b0d-4c1e-9a53-0f6d2b8e7c31
+Order={{ if .is_gaming }}e62ebbe0-d180-4ae3-92f0-2cacef0f4bbf,45a3f37b-58fa-4532-9b57-e970949a6d1d,{{ end }}1a7c2f4e-5b0d-4c1e-9a53-0f6d2b8e7c31
