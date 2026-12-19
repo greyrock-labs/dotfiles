@@ -45,6 +45,7 @@ packages:
       - mise
       - neovim
       - nextcloud-client
+      - onlyoffice-bin
       - otf-monaspace-nerd
       - paru
       - picocom
