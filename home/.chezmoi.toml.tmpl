@@ -4,7 +4,7 @@
 {{- /* Host traits: what differs between machines. Templates and scripts test the trait, never the hostname; a new or renamed machine is added to the lists here. Run chezmoi init after changing them. */ -}}
 {{- $hostname := .chezmoi.hostname -}}
 {{- $gamingHosts := list "todds-desktop" -}}
-{{- $fingerprintHosts := list "todds-desktop" -}}
+{{- $fingerprintHosts := list "todds-desktop" "todds-workstation" -}}
 
 [data]
 is_workstation = {{ $isWorkstation }}
