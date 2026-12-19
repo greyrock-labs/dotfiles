@@ -6,6 +6,7 @@
 {{- $gamingHosts := list "todds-desktop" -}}
 {{- $fingerprintHosts := list "todds-desktop" "todds-workstation" -}}
 {{- $coolercontrolHosts := list "todds-desktop" -}}
+{{- $openrgbHosts := list "todds-desktop" -}}
 
 [data]
 is_workstation = {{ $isWorkstation }}
@@ -15,6 +16,8 @@ is_gaming = {{ has $hostname $gamingHosts }}
 has_fingerprint = {{ has $hostname $fingerprintHosts }}
 # CoolerControl fan curves: packages, the it87 driver for the ITE Super I/O chip, and /etc/coolercontrol
 has_coolercontrol = {{ has $hostname $coolercontrolHosts }}
+# OpenRGB: packages, a user service for it, and a unit that restarts it after suspend (the board resets its own lighting)
+has_openrgb = {{ has $hostname $openrgbHosts }}
 
 [data.personal]
 full_name = "Todd Punderson"

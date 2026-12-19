@@ -69,6 +69,9 @@ packages:
     fingerprint:
       - fprintd
       - libfprint
+    openrgb:
+      - openrgb
+      - openrgb-plugin-effects
   aur:
     common:
       - bambustudio-bin

@@ -1,3 +1,6 @@
 {{ if not .is_workstation -}}
 .config/1Password
 {{ end -}}
+{{ if not .has_openrgb -}}
+.config/systemd/user/openrgb.service
+{{ end -}}

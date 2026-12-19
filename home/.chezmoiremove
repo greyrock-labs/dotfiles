@@ -1,2 +1,6 @@
 # Ghostty reads config.ghostty first and the legacy "config" after it, so a leftover "config" would override this file
 .config/ghostty/config
+{{ if .has_openrgb -}}
+# OpenRGB's own autostart entry; the openrgb user service replaces it, and both would start a second instance
+.config/autostart/org.openrgb.OpenRGB.desktop
+{{ end -}}

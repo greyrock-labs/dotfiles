@@ -1,0 +1,34 @@
+{{ if .has_openrgb -}}
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------------------------------------------------
+# OpenRGB. Packages are in .chezmoidata/packages.yaml; dot_config/systemd/user/openrgb.service runs it in the graphical
+# session (replacing its own autostart entry, see .chezmoiremove). The motherboard resets its own lighting on resume and
+# the controllers are only detected at start, so a system unit restarts the user service after every sleep.
+# ---------------------------------------------------------------------------------------------------------------------
+set -Eeuo pipefail
+
+# SMBus access for the RAM and motherboard controllers
+sudo install -D -m 644 -o root -g root /dev/stdin /etc/modules-load.d/i2c-dev.conf <<'EOF_MODULES'
+i2c-dev
+EOF_MODULES
+
+# The delay gives the board time to finish its own wake-up routine
+sudo install -D -m 644 -o root -g root /dev/stdin /etc/systemd/system/openrgb-resume.service <<'EOF_UNIT'
+[Unit]
+Description=Restart OpenRGB after resume
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/usr/bin/systemctl --machine={{ .chezmoi.username }}@.host --user try-restart openrgb.service
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+EOF_UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable openrgb-resume.service
+
+systemctl --user daemon-reload
+systemctl --user enable openrgb.service
+{{- end }}

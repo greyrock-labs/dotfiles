@@ -30,7 +30,7 @@ Homebrew support.
 - Host traits: what differs between machines is a boolean in `.chezmoi.toml.tmpl`
   (`is_gaming`: FFXIV window rules in `kwinrulesrc.tmpl`; `has_fingerprint`: the
   fprintd packages and PAM changes; `has_coolercontrol`: CoolerControl, the it87
-  driver and `/etc/coolercontrol`, see the README), set from lists of hostnames there. Templates
+  driver and `/etc/coolercontrol`, see the README; `has_openrgb`: OpenRGB, its user service and the resume restart, see the README), set from lists of hostnames there. Templates
   and scripts test the trait, never the hostname. Rerun `chezmoi init` after
   changing the lists. Add a trait only for a real difference between machines.
 - Package and extension lists live in `.chezmoidata/packages.yaml` (`common`,
