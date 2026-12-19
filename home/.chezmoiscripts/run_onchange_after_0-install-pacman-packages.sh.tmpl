@@ -38,6 +38,11 @@ aur_packages=(
   {{ . }}
 {{- end }}
 {{- end }}
+{{- if .has_openrgb }}
+{{- range .packages.aur.openrgb }}
+  {{ . }}
+{{- end }}
+{{- end }}
 )
 
 # No --noconfirm: paru shows each PKGBUILD for review before building

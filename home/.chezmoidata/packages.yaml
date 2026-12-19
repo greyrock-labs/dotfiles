@@ -71,7 +71,6 @@ packages:
       - libfprint
     openrgb:
       - openrgb
-      - openrgb-plugin-effects
   aur:
     common:
       - bambustudio-bin
@@ -85,6 +84,8 @@ packages:
     coolercontrol:
       # DKMS driver for the ITE IT8689 fan controller (hwmon it8689); needs the kernel headers for the running kernel
       - it87-dkms-git
+    openrgb:
+      - openrgb-plugin-effects
   vscode:
     common:
       - catppuccin.catppuccin-vsc
