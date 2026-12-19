@@ -5,6 +5,7 @@
 {{- $hostname := .chezmoi.hostname -}}
 {{- $gamingHosts := list "todds-desktop" -}}
 {{- $fingerprintHosts := list "todds-desktop" "todds-workstation" -}}
+{{- $coolercontrolHosts := list "todds-desktop" -}}
 
 [data]
 is_workstation = {{ $isWorkstation }}
@@ -12,6 +13,8 @@ is_workstation = {{ $isWorkstation }}
 is_gaming = {{ has $hostname $gamingHosts }}
 # Digital Persona U.are.u 4500: fprintd packages and the sudo/polkit PAM changes
 has_fingerprint = {{ has $hostname $fingerprintHosts }}
+# CoolerControl fan curves: packages, the it87 driver for the ITE Super I/O chip, and /etc/coolercontrol
+has_coolercontrol = {{ has $hostname $coolercontrolHosts }}
 
 [data.personal]
 full_name = "Todd Punderson"

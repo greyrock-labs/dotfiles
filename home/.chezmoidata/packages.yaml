@@ -62,6 +62,9 @@ packages:
       - wl-clipboard
       - yamllint
       - zoxide
+    coolercontrol:
+      - coolercontrol
+      - coolercontrold
     fingerprint:
       - fprintd
       - libfprint
@@ -75,6 +78,9 @@ packages:
       - pam_ssh_agent_auth
       - visual-studio-code-bin
       - winbox
+    coolercontrol:
+      # DKMS driver for the ITE IT8689 fan controller (hwmon it8689); needs the kernel headers for the running kernel
+      - it87-dkms-git
   vscode:
     common:
       - catppuccin.catppuccin-vsc
